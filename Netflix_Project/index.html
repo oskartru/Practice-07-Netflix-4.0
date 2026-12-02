@@ -12,16 +12,15 @@
 <body>
     <!--
         NAVIGATION
-        href            -> section (or modal) the link goes to
-        navigation-type -> "slide": go to a section with Swiper | "modal": open a modal window
-        animation-type  -> animation used when the section / modal appears ("fade", "slide-up", "zoom")
+        href            -> section the link goes to (#home, #movies, #profile)
+        navigation-type -> "slide": go to the section with Swiper
+        animation-type  -> animation of the section when it appears (see sectionAnimations in Navigation.js)
     -->
     <nav>
         <span class="brand">My little Netflix</span>
-        <a href="#home"    navigation-type="slide" animation-type="fade">Home</a>
+        <a href="#home"    navigation-type="slide" animation-type="slide-up">Home</a>
         <a href="#movies"  navigation-type="slide" animation-type="slide-up">Movies</a>
-        <a href="#profile" navigation-type="slide" animation-type="zoom">Profile</a>
-        <a href="#modal"   navigation-type="modal" animation-type="zoom" class="my-keywords">My keywords</a>
+        <a href="#profile" navigation-type="slide" animation-type="slide-up">Profile</a>
     </nav>
 
     <!-- SWIPER: everything related to the carousel is inside .swiper, the slides inside .swiper-wrapper -->
