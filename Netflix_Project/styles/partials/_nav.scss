@@ -1,0 +1,47 @@
+// =====================================================================
+// NAVIGATION BAR
+// =====================================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: $spacing;
+    height: $nav-height;
+    padding: 0 $spacing;
+    background: #000;
+
+    .brand {
+        margin-right: auto;            // pushes the links to the right
+        color: $primary;
+        font-size: 18px;
+        font-weight: bold;
+        @include ellipsis;
+
+        @include respond('tablet') {
+            font-size: 22px;
+        }
+    }
+
+    a {
+        color: $text-muted;
+        font-size: 14px;
+        text-decoration: none;
+        transition: color $transition;
+
+        &:hover {
+            color: $text;
+        }
+
+        // link of the visible section (class set by Navigation.js)
+        &.active {
+            color: $text;
+            font-weight: bold;
+        }
+
+        @include respond('tablet') {
+            font-size: 16px;
+        }
+    }
+}

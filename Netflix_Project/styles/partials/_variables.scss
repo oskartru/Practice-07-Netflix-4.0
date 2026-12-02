@@ -1,0 +1,38 @@
+// =====================================================================
+// VARIABLES: colors, sizes and breakpoints used in the whole project.
+// To change the look of the app, it is enough to change them here.
+// =====================================================================
+@use 'sass:color';
+@use 'sass:list';
+
+// Colors (Netflix style)
+$primary:        #E50914;               // Netflix red
+$primary-dark:   color.adjust($primary, $lightness: -10%);   // darker red for :hover
+$background:     #141414;               // page background
+$surface:        #1f1f1f;               // cards, modal
+$surface-light:  #2b2b2b;               // inputs, hover
+$text:           #ffffff;
+$text-muted:     #b3b3b3;
+$error:          #ff6b6b;
+
+// Typography
+$font-family:    'Roboto', Arial, sans-serif;
+$font-size-base: 16px;
+$font-size-small: 13px;
+
+// Sizes
+$nav-height:     56px;
+$spacing:        16px;                  // basic spacing unit
+$radius:         4px;
+$card-min-width: 150px;                 // minimum width of a movie card on mobile
+$card-min-width-desktop: 200px;
+$poster-ratio:   list.slash(2, 3);      // movie posters are 2:3 -> "2 / 3" in CSS
+
+// Animations
+$transition:     0.2s ease-in;
+
+// Breakpoints (mobile first: the base styles are for mobile)
+$breakpoints: (
+    'tablet':  600px,
+    'desktop': 1024px
+);

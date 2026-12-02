@@ -1,0 +1,64 @@
+// =====================================================================
+// BUTTONS
+// All buttons have the outline style. The buttons of the main action of
+// each view are filled (%button-primary), "delete" and "reset" are red text.
+// =====================================================================
+@use 'variables' as *;
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;                  // big enough to be touched on mobile
+    padding: 0 $spacing * 0.75;
+    border: 1px solid $text-muted;
+    border-radius: $radius;
+    background: transparent;
+    color: $text;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background $transition, border-color $transition, color $transition;
+
+    &:hover {
+        background: $surface-light;
+        border-color: $text;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: default;
+
+        &:hover {
+            background: transparent;
+            border-color: $text-muted;
+        }
+    }
+}
+
+// Main action of a view
+%button-primary {
+    background: $primary;
+    border-color: $primary;
+
+    &:hover {
+        background: $primary-dark;
+        border-color: $primary-dark;
+    }
+}
+
+button.search,
+button.create,
+button.update,
+button.add-from-api,
+button.new {
+    @extend %button-primary;
+}
+
+// Destructive actions
+button.delete,
+button.reset,
+button.remove-keyword {
+    color: $error;
+}

@@ -1,0 +1,49 @@
+// =====================================================================
+// PROFILE: movies of the local database
+// =====================================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+div.movie-list {
+    @include card-grid($card-min-width);
+
+    @include respond('desktop') {
+        @include card-grid($card-min-width-desktop);
+    }
+}
+
+div.movie {
+    @include card;
+    display: flex;
+    flex-direction: column;
+
+    div.movie-img {
+        cursor: pointer;
+
+        img {
+            display: block;
+            width: 100%;
+            aspect-ratio: $poster-ratio;
+            object-fit: cover;
+        }
+    }
+
+    div.title {
+        padding: $spacing * 0.5 $spacing * 0.5 0;
+        font-weight: bold;
+        text-align: center;
+        @include ellipsis;
+    }
+
+    div.actions {
+        justify-content: center;
+        margin: auto 0 0;              // buttons always at the bottom of the card
+        padding: $spacing * 0.5;
+
+        button {
+            flex: 1;
+            padding: 0 4px;
+            font-size: 10px;
+        }
+    }
+}

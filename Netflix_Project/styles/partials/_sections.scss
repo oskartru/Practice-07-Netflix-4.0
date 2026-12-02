@@ -1,0 +1,33 @@
+// =====================================================================
+// SECTIONS: each section is a slide of the Swiper carousel
+// =====================================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// The carousel fills the screen below the navigation bar
+main.swiper {
+    height: calc(100vh - #{$nav-height});
+    height: calc(100dvh - #{$nav-height});   // mobile browsers: without the address bar
+}
+
+// Each section scrolls on its own (e.g. the list of search results)
+section {
+    height: 100%;
+    padding: $spacing $spacing $spacing * 3;   // space at the bottom for the pagination dots
+    overflow-y: auto;
+
+    @include respond('desktop') {
+        padding: $spacing * 2 $spacing * 3 $spacing * 3;
+    }
+}
+
+// Pagination dots of Swiper
+.swiper-pagination-bullet {
+    background: $text-muted;
+    opacity: 0.6;
+}
+
+.swiper-pagination-bullet-active {
+    background: $primary;
+    opacity: 1;
+}

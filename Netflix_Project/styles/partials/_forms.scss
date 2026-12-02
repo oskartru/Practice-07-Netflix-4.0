@@ -1,0 +1,40 @@
+// =====================================================================
+// FORMS: search, new movie and edit movie
+// =====================================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+div.field {
+    margin-bottom: $spacing * 0.75;
+    color: $text-muted;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+input {
+    width: 100%;
+    margin-top: 4px;
+    padding: $spacing * 0.5 $spacing * 0.75;
+    border: 1px solid $surface-light;
+    border-radius: $radius;
+    background: $surface-light;
+    color: $text;
+    font-size: $font-size-base;
+    transition: border-color $transition;
+
+    &:focus {
+        outline: none;
+        border-color: $primary;
+    }
+
+    &::placeholder {
+        color: $text-muted;
+    }
+}
+
+// The search field is a bit wider on bigger screens, but never full width
+input#query {
+    @include respond('tablet') {
+        max-width: 400px;
+    }
+}

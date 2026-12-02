@@ -1,0 +1,37 @@
+// =====================================================================
+// KEYWORDS: keywords of a movie and "my keywords" (in the modal window)
+// =====================================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+ul.keyword-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    // 1 column on mobile, 2 columns on bigger screens
+    @include respond('tablet') {
+        columns: 2;
+        column-gap: $spacing * 2;
+    }
+
+    li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $spacing * 0.5;
+        padding: $spacing * 0.25 0;
+        border-bottom: 1px solid $surface-light;
+        break-inside: avoid;           // a keyword is never split between two columns
+    }
+
+    span.keyword {
+        @include ellipsis;
+    }
+
+    button {
+        flex-shrink: 0;
+        min-height: 28px;
+        font-size: 10px;
+    }
+}

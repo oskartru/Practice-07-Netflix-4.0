@@ -1,0 +1,35 @@
+// =====================================================================
+// MIXINS: reusable blocks of styles
+// =====================================================================
+@use 'sass:map';
+@use 'variables' as *;
+
+// Media query for a breakpoint of the $breakpoints map (mobile first)
+// Example: @include respond('desktop') { ... }
+@mixin respond($breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+        @content;
+    }
+}
+
+// Card with dark background and shadow (movie cards, search results)
+@mixin card {
+    background: $surface;
+    border-radius: $radius;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+// Grid that puts as many cards in a row as fit on the screen
+@mixin card-grid($min-width) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax($min-width, 1fr));
+    gap: $spacing;
+}
+
+// Text in one line with "..." at the end if it is too long
+@mixin ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

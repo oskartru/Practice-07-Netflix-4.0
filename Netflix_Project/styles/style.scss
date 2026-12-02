@@ -1,0 +1,25 @@
+// =====================================================================
+// style.scss - main SASS file of "My little Netflix"
+// Only this file is compiled (Live Sass Compiler -> style.css).
+// The files that start with "_" are partials: they are not compiled on
+// their own, they are loaded here with @use.
+// =====================================================================
+
+// 1. Settings: variables and mixins (they generate no CSS on their own)
+@use 'partials/variables';
+@use 'partials/mixins';
+
+// 2. Base styles: reset, body, typography, buttons and forms
+@use 'partials/base';
+@use 'partials/buttons';
+@use 'partials/forms';
+
+// 3. Layout: navigation bar and sections (Swiper slides)
+@use 'partials/nav';
+@use 'partials/sections';
+
+// 4. Components of each screen
+@use 'partials/movies';     // Profile: local database
+@use 'partials/results';    // Movies: TMDb search results
+@use 'partials/keywords';   // Keywords lists
+@use 'partials/modal';      // Modal window
