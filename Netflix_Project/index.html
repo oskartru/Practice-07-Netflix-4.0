@@ -28,7 +28,7 @@
         <div class="swiper-wrapper">
 
             <!-- HOME: only the search form -->
-            <section id="home" class="swiper-slide">
+            <section href="#home" id="home" class="swiper-slide">
                 <h1>Welcome to Netflix</h1>
                 <div id="search-form"> <!-- searchView() is included here --> </div>
             </section>
@@ -61,10 +61,12 @@
     <!-- Libraries (always before our own scripts, otherwise they do not work) -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/interactjs@1.10.27/dist/interact.min.js"></script>
 
     <!-- TMDb API token is stored in a separate configuration file (see config.example.js) -->
     <script src="./config.js"></script>
     <script src="./app/Navigation.js"></script>
+    <script src="./app/DragDrop.js"></script>
     <script src="./app/Movies.js"></script>
 </body>
 </html>

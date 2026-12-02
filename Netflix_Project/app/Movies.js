@@ -8,6 +8,7 @@
  *  - navigation and modal window (with their animations) are in Navigation.js:
  *    showSection(id, animationType), openModal(view, animationType), closeModal()
  *  - buttons that open a modal have an animation-type attribute, like the links
+ *  - the movies of the Profile can be reordered with drag and drop (DragDrop.js)
  */
 
 
@@ -45,6 +46,14 @@ const indexView = (movies) => {
     while (i < movies.length) {
         view += `
             <div class="movie" data-my-id="${i}">
+               <!-- handle to drag the card (DragDrop.js); swiper-no-swiping: dragging it does not change the slide -->
+               <div class="drag-handle swiper-no-swiping" title="Drag to reorder">
+                    <svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true">
+                        <circle cx="2" cy="2" r="1.5"/>  <circle cx="8" cy="2" r="1.5"/>
+                        <circle cx="2" cy="8" r="1.5"/>  <circle cx="8" cy="8" r="1.5"/>
+                        <circle cx="2" cy="14" r="1.5"/> <circle cx="8" cy="14" r="1.5"/>
+                    </svg>
+               </div>
                <div class="movie-img">
                     <img class="show" data-my-id="${i}" animation-type="zoom" src="${escapeHTML(movies[i].thumbnail)}" onerror="this.src='files/noimage.png'"/>
                </div>
@@ -259,6 +268,16 @@ const myKeywordsView = (my_keywords) => {
 const indexContr = () => {
     let my_movies = JSON.parse(localStorage.my_movies);
     document.getElementById('my-movies').innerHTML = indexView(my_movies);
+    initDragDrop();   // the new cards can be dragged (DragDrop.js)
+};
+
+// NETFLIX 4.0: moves the movie at position "from" to position "to" (drag and drop)
+const moveMovieContr = (from, to) => {
+    let my_movies = JSON.parse(localStorage.my_movies);
+    const [movie] = my_movies.splice(from, 1);   // remove the movie from its old position
+    my_movies.splice(to, 0, movie);              // insert it at the new position
+    localStorage.my_movies = JSON.stringify(my_movies);
+    indexContr();
 };
 
 const showContr = (i, animationType) => {
