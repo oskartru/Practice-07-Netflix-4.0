@@ -1,0 +1,88 @@
+/* Step 1: basic styles (template + Practice 6). Will be replaced by SASS in phase 2. */
+
+body {
+    --primary: #E50914;
+    --secondary: #000000;
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+* { font-family: 'Roboto', Arial, sans-serif; }
+
+nav {
+    background-color: #333;
+    color: white;
+    padding: 10px;
+}
+
+nav .brand { color: var(--primary); font-weight: bold; margin-right: 20px; }
+
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+nav a:hover { text-decoration: underline; }
+
+section {
+    padding: 20px;
+    display: none;
+}
+
+h1 { color: var(--primary); text-transform: uppercase; font-size: 22px; }
+h2 { margin-block-start: 0; margin-block-end: 10px; font-size: 20px; color: var(--primary); }
+
+button {
+    display: inline-block;
+    margin: 2px;
+    color: var(--primary);
+    background: rgb(250, 212, 212);
+    border: 1px solid var(--primary);
+    height: 20px;
+    font-size: 9px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: ease-in 0.2s all;
+    padding: 0 8px;
+}
+button:hover { background: var(--primary); color: white; }
+button:disabled { opacity: 0.5; cursor: default; background: white; color: var(--primary); }
+
+input { margin-bottom: 5px; margin-top: 2px; padding: 4px; font-size: 12px; }
+input#query { width: 300px; max-width: 90%; }
+div.field { color: var(--primary); text-transform: uppercase; font-size: 12px; }
+div.actions { margin-top: 10px; }
+p.message { color: #b00020; font-size: 14px; }
+p.status { color: var(--primary); font-size: 14px; min-height: 18px; }
+
+/* PROFILE: local movies */
+div.movie { display: inline-block; padding: 10px; margin: 5px; background: #f3e8ff; box-shadow: 2px 2px 7px #f3e8ff; }
+div.movie div.movie-img { width: 200px; min-height: 200px; cursor: pointer; }
+div.movie div.movie-img img { width: 100%; height: 200px; object-fit: cover; }
+div.movie div.title { color: var(--primary); text-align: center; overflow: hidden; text-overflow: ellipsis; width: 200px; white-space: nowrap; }
+
+/* MOVIES: search results (scrollable) */
+#results { max-height: 70vh; overflow-y: auto; }
+div.result-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+div.result { padding: 10px; box-shadow: 2px 2px 7px #ccc; display: flex; flex-direction: column; }
+div.result img { width: 100%; height: auto; }
+div.result div.title { font-weight: bold; margin-top: 5px; }
+div.result div.date { color: #666; font-size: 12px; }
+div.result p.overview { font-size: 12px; color: #333; flex-grow: 1;
+    display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* KEYWORDS */
+ul.keyword-list { list-style: none; padding: 0; columns: 3 220px; }
+ul.keyword-list li { padding: 4px 0; break-inside: avoid; }
+ul.keyword-list li span.keyword { display: inline-block; min-width: 140px; }
+
+/* MODAL WINDOW (step 1: only shown / hidden, the animation comes in phase 1) */
+.modal { visibility: hidden; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);
+    display: flex; align-items: center; justify-content: center; z-index: 100; }
+.modal.open { visibility: visible; }
+.modal-content { position: relative; background: white; padding: 20px; width: 90%; max-width: 600px;
+    max-height: 80vh; overflow-y: auto; }
+.modal-content > .modal-close { position: absolute; top: 10px; right: 10px; }
+.show-img img { width: 200px; height: auto; }

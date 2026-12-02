@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My little Netflix</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+    <nav>
+        <span class="brand">My little Netflix</span>
+        <a href="#home">Home</a>
+        <a href="#movies">Movies</a>
+        <a href="#profile">Profile</a>
+    </nav>
+
+    <main>
+        <!-- HOME: only the search form -->
+        <section id="home">
+            <h1>Welcome to Netflix</h1>
+            <div id="search-form"> <!-- searchView() is included here --> </div>
+        </section>
+
+        <!-- MOVIES: results of the TMDb search (Add + Keywords buttons) -->
+        <section id="movies">
+            <h1>Movies</h1>
+            <div id="results"> <!-- resultsView() is included here --> </div>
+        </section>
+
+        <!-- PROFILE: local database (localStorage) with Show, Edit, Delete, Add, Reset, My keywords -->
+        <section id="profile">
+            <h1>Your Profile</h1>
+            <div id="my-movies"> <!-- indexView() is included here --> </div>
+        </section>
+    </main>
+
+    <!-- MODAL WINDOW: show, edit, new, keywords and my keywords views are opened here -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close">&times;</button>
+            <div id="modal-body"> <!-- modal views are included here --> </div>
+        </div>
+    </div>
+
+    <!-- TMDb API token is stored in a separate configuration file (see config.example.js) -->
+    <script src="./config.js"></script>
+    <script src="./app/Navigation.js"></script>
+    <script src="./app/Movies.js"></script>
+</body>
+</html>
