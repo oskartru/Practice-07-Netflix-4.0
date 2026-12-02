@@ -5,6 +5,9 @@
  *  - the views are no longer rendered into one #main div, but into the sections
  *    #search-form (Home), #results (Movies) and #my-movies (Profile)
  *  - show, edit, new, keywords and my keywords are opened in a modal window
+ *  - navigation and modal window (with their animations) are in Navigation.js:
+ *    showSection(id, animationType), openModal(view, animationType), closeModal()
+ *  - buttons that open a modal have an animation-type attribute, like the links
  */
 
 
@@ -43,14 +46,14 @@ const indexView = (movies) => {
         view += `
             <div class="movie" data-my-id="${i}">
                <div class="movie-img">
-                    <img class="show" data-my-id="${i}" src="${escapeHTML(movies[i].thumbnail)}" onerror="this.src='files/noimage.png'"/>
+                    <img class="show" data-my-id="${i}" animation-type="zoom" src="${escapeHTML(movies[i].thumbnail)}" onerror="this.src='files/noimage.png'"/>
                </div>
                <div class="title">
                    ${escapeHTML(movies[i].title) || "<em>No title</em>"}
                </div>
                <div class="actions">
-                   <button class="show" data-my-id="${i}">show</button>
-                   <button class="edit" data-my-id="${i}">edit</button>
+                   <button class="show" data-my-id="${i}" animation-type="zoom">show</button>
+                   <button class="edit" data-my-id="${i}" animation-type="zoom">edit</button>
                    <button class="delete" data-my-id="${i}">delete</button>
                 </div>
             </div>\n`;
@@ -59,9 +62,9 @@ const indexView = (movies) => {
 
     view += `</div>
             <div class="actions">
-                <button class="new">add</button>
+                <button class="new" animation-type="zoom">add</button>
                 <button class="reset">reset</button>
-                <button class="my-keywords">my keywords</button>
+                <button class="my-keywords" animation-type="zoom">my keywords</button>
             </div>`;
 
     return view;
@@ -168,7 +171,7 @@ const resultsView = (results) => {
                 <p class="overview">${escapeHTML(movie.overview) || "<em>No synopsis available</em>"}</p>
                 <div class="actions">
                     <button class="add-from-api" data-my-id="${i}">Add</button>
-                    <button class="keywords" data-my-id="${movie.id}">Keywords</button>
+                    <button class="keywords" data-my-id="${movie.id}" animation-type="zoom">Keywords</button>
                 </div>
             </div>`;
         });
@@ -220,7 +223,7 @@ const keywordsView = (movieId, keywords, title = "") => {
 
     view += `<div class="actions">
                 <button class="modal-close">Back to results</button>
-                <button class="my-keywords">My keywords</button>
+                <button class="my-keywords" animation-type="zoom">My keywords</button>
             </div>`;
     return view;
 };
@@ -250,19 +253,6 @@ const myKeywordsView = (my_keywords) => {
 };
 
 
-// MODAL WINDOW
-// Opens the modal window with the given view (HTML)
-const openModal = (view) => {
-    document.getElementById('modal-body').innerHTML = view;
-    document.getElementById('modal').classList.add('open');
-};
-
-// Closes the modal window
-const closeModal = () => {
-    document.getElementById('modal').classList.remove('open');
-};
-
-
 // CONTROLLERS
 
 // PROFILE: renders the local database
@@ -271,13 +261,13 @@ const indexContr = () => {
     document.getElementById('my-movies').innerHTML = indexView(my_movies);
 };
 
-const showContr = (i) => {
+const showContr = (i, animationType) => {
     let movie = JSON.parse(localStorage.my_movies)[i];
-    openModal(showView(movie));
+    openModal(showView(movie), animationType);
 };
 
-const newContr = () => {
-    openModal(newView());
+const newContr = (animationType) => {
+    openModal(newView(), animationType);
 };
 
 const createContr = () => {
@@ -298,9 +288,9 @@ const createContr = () => {
     indexContr();
 };
 
-const editContr = (i) => {
+const editContr = (i, animationType) => {
     let movie = JSON.parse(localStorage.my_movies)[i];
-    openModal(editView(i, movie));
+    openModal(editView(i, movie), animationType);
 };
 
 const updateContr = (i) => {
@@ -466,16 +456,16 @@ const processKeywords = (keywords) => {
 };
 
 // Requests the keywords of a movie from TMDb and shows them in the modal window
-const keywordsContr = async (movieId) => {
+const keywordsContr = async (movieId, animationType) => {
     const movie = search_results.find(m => m.id === movieId);
     const title = movie ? movie.title : "";
 
     try {
         const response = await tmdbGet(`/movie/${movieId}/keywords`);
         const keywords = processKeywords(response.keywords || []);
-        openModal(keywordsView(movieId, keywords, title));
+        openModal(keywordsView(movieId, keywords, title), animationType);
     } catch (err) {
-        openModal(keywordsView(movieId, [], title));
+        openModal(keywordsView(movieId, [], title), animationType);
         document.getElementById('keyword-status').textContent = err.message;
         document.querySelector('#modal-body p.message').remove();   // the error replaces the "no keywords" message
     }
@@ -504,10 +494,10 @@ const addKeywordToList = (keyword) => {
 };
 
 // Shows the custom keyword list (sorted alphabetically) in the modal window
-const myKeywordsContr = () => {
+const myKeywordsContr = (animationType) => {
     const my_keywords = JSON.parse(localStorage.my_keywords).sort((a, b) => a.localeCompare(b));
     localStorage.my_keywords = JSON.stringify(my_keywords);  // keep stored order = displayed order
-    openModal(myKeywordsView(my_keywords));
+    openModal(myKeywordsView(my_keywords), animationType);
 };
 
 // Removes a keyword from the custom list and shows the updated list
@@ -522,15 +512,16 @@ const removeKeywordContr = (i) => {
 // EVENT ROUTER
 const matchEvent = (ev, sel) => ev.target.matches(sel);
 const myId = (ev) => Number(ev.target.dataset.myId);
+const animType = (ev) => ev.target.getAttribute('animation-type') || undefined;   // undefined -> default animation
 
 document.addEventListener('click', ev => {
     // Modal window: close button, "Back" buttons or click on the dark background
     if      (matchEvent(ev, '.modal-close, #modal')) closeModal ();
     // Profile (local database)
-    else if (matchEvent(ev, '.edit'))   editContr   (myId(ev));
+    else if (matchEvent(ev, '.edit'))   editContr   (myId(ev), animType(ev));
     else if (matchEvent(ev, '.update')) updateContr (myId(ev));
-    else if (matchEvent(ev, '.show'))   showContr   (myId(ev));
-    else if (matchEvent(ev, '.new'))    newContr    ();
+    else if (matchEvent(ev, '.show'))   showContr   (myId(ev), animType(ev));
+    else if (matchEvent(ev, '.new'))    newContr    (animType(ev));
     else if (matchEvent(ev, '.create')) createContr ();
     else if (matchEvent(ev, '.delete')) deleteContr (myId(ev));
     else if (matchEvent(ev, '.reset'))  resetContr  ();
@@ -551,8 +542,8 @@ document.addEventListener('click', ev => {
         });
     }
     // Netflix 3.0
-    else if (matchEvent(ev, '.keywords'))       keywordsContr      (myId(ev));
-    else if (matchEvent(ev, '.my-keywords'))    myKeywordsContr    ();
+    else if (matchEvent(ev, '.keywords'))       keywordsContr      (myId(ev), animType(ev));
+    else if (matchEvent(ev, '.my-keywords'))    myKeywordsContr    (animType(ev));
     else if (matchEvent(ev, '.remove-keyword')) removeKeywordContr (myId(ev));
     else if (matchEvent(ev, '.add-keyword')) {
         const button = ev.target;

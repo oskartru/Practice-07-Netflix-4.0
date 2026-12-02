@@ -5,34 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My little Netflix</title>
     <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+    <!-- Swiper.js styles (CDN) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <link rel="stylesheet" href="./styles/style.css">
 </head>
 <body>
+    <!--
+        NAVIGATION
+        href            -> section (or modal) the link goes to
+        navigation-type -> "slide": go to a section with Swiper | "modal": open a modal window
+        animation-type  -> animation used when the section / modal appears ("fade", "slide-up", "zoom")
+    -->
     <nav>
         <span class="brand">My little Netflix</span>
-        <a href="#home">Home</a>
-        <a href="#movies">Movies</a>
-        <a href="#profile">Profile</a>
+        <a href="#home"    navigation-type="slide" animation-type="fade">Home</a>
+        <a href="#movies"  navigation-type="slide" animation-type="slide-up">Movies</a>
+        <a href="#profile" navigation-type="slide" animation-type="zoom">Profile</a>
+        <a href="#modal"   navigation-type="modal" animation-type="zoom" class="my-keywords">My keywords</a>
     </nav>
 
-    <main>
-        <!-- HOME: only the search form -->
-        <section id="home">
-            <h1>Welcome to Netflix</h1>
-            <div id="search-form"> <!-- searchView() is included here --> </div>
-        </section>
+    <!-- SWIPER: everything related to the carousel is inside .swiper, the slides inside .swiper-wrapper -->
+    <main class="swiper">
+        <div class="swiper-wrapper">
 
-        <!-- MOVIES: results of the TMDb search (Add + Keywords buttons) -->
-        <section id="movies">
-            <h1>Movies</h1>
-            <div id="results"> <!-- resultsView() is included here --> </div>
-        </section>
+            <!-- HOME: only the search form -->
+            <section id="home" class="swiper-slide">
+                <h1>Welcome to Netflix</h1>
+                <div id="search-form"> <!-- searchView() is included here --> </div>
+            </section>
 
-        <!-- PROFILE: local database (localStorage) with Show, Edit, Delete, Add, Reset, My keywords -->
-        <section id="profile">
-            <h1>Your Profile</h1>
-            <div id="my-movies"> <!-- indexView() is included here --> </div>
-        </section>
+            <!-- MOVIES: results of the TMDb search (Add + Keywords buttons) -->
+            <section id="movies" class="swiper-slide">
+                <h1>Movies</h1>
+                <div id="results"> <!-- resultsView() is included here --> </div>
+            </section>
+
+            <!-- PROFILE: local database (localStorage) with Show, Edit, Delete, Add, Reset, My keywords -->
+            <section id="profile" class="swiper-slide">
+                <h1>Your Profile</h1>
+                <div id="my-movies"> <!-- indexView() is included here --> </div>
+            </section>
+
+        </div>
+        <!-- one dot for each slide -->
+        <div class="swiper-pagination"></div>
     </main>
 
     <!-- MODAL WINDOW: show, edit, new, keywords and my keywords views are opened here -->
@@ -42,6 +58,10 @@
             <div id="modal-body"> <!-- modal views are included here --> </div>
         </div>
     </div>
+
+    <!-- Libraries (always before our own scripts, otherwise they do not work) -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
 
     <!-- TMDb API token is stored in a separate configuration file (see config.example.js) -->
     <script src="./config.js"></script>

@@ -1,4 +1,4 @@
-/* Step 1: basic styles (template + Practice 6). Will be replaced by SASS in phase 2. */
+/* Basic styles (template + Practice 6). Will be replaced by SASS in phase 2. */
 
 body {
     --primary: #E50914;
@@ -25,11 +25,17 @@ nav a {
 }
 
 nav a:hover { text-decoration: underline; }
+nav a.active { color: var(--primary); font-weight: bold; }   /* link of the visible section */
 
+/* SWIPER: the main area fills the screen below the nav, each section scrolls on its own */
+main.swiper { height: calc(100vh - 40px); }
 section {
     padding: 20px;
-    display: none;
+    box-sizing: border-box;
+    height: 100%;
+    overflow-y: auto;
 }
+.swiper-pagination-bullet-active { background: var(--primary); }
 
 h1 { color: var(--primary); text-transform: uppercase; font-size: 22px; }
 h2 { margin-block-start: 0; margin-block-end: 10px; font-size: 20px; color: var(--primary); }
@@ -64,7 +70,6 @@ div.movie div.movie-img img { width: 100%; height: 200px; object-fit: cover; }
 div.movie div.title { color: var(--primary); text-align: center; overflow: hidden; text-overflow: ellipsis; width: 200px; white-space: nowrap; }
 
 /* MOVIES: search results (scrollable) */
-#results { max-height: 70vh; overflow-y: auto; }
 div.result-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 div.result { padding: 10px; box-shadow: 2px 2px 7px #ccc; display: flex; flex-direction: column; }
 div.result img { width: 100%; height: auto; }
@@ -78,8 +83,8 @@ ul.keyword-list { list-style: none; padding: 0; columns: 3 220px; }
 ul.keyword-list li { padding: 4px 0; break-inside: avoid; }
 ul.keyword-list li span.keyword { display: inline-block; min-width: 140px; }
 
-/* MODAL WINDOW (step 1: only shown / hidden, the animation comes in phase 1) */
-.modal { visibility: hidden; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);
+/* MODAL WINDOW: visibility switches it on/off, opacity and transform are animated with AnimeJS */
+.modal { visibility: hidden; opacity: 0; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);
     display: flex; align-items: center; justify-content: center; z-index: 100; }
 .modal.open { visibility: visible; }
 .modal-content { position: relative; background: white; padding: 20px; width: 90%; max-width: 600px;
