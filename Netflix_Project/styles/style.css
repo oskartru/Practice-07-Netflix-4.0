@@ -230,9 +230,18 @@ div.movie {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  cursor: grab;
+}
+div.movie.dragging {
+  opacity: 0.8;
+  cursor: grabbing;
+}
+div.movie.drop-target {
+  outline: 2px solid #E50914;
 }
 div.movie div.movie-img {
   cursor: pointer;
+  overflow: hidden;
 }
 div.movie div.movie-img img {
   display: block;
@@ -240,6 +249,10 @@ div.movie div.movie-img img {
   aspect-ratio: 2 / 3;
   -o-object-fit: cover;
      object-fit: cover;
+  transition: transform 0.4s ease-out;
+}
+div.movie:hover div.movie-img img {
+  transform: scale(1.08);
 }
 div.movie div.title {
   padding: 8px 8px 0;
@@ -281,12 +294,19 @@ div.result {
   display: flex;
   flex-direction: column;
 }
+div.result div.result-img {
+  overflow: hidden;
+}
 div.result img {
   display: block;
   width: 100%;
   aspect-ratio: 2 / 3;
   -o-object-fit: cover;
      object-fit: cover;
+  transition: transform 0.4s ease-out;
+}
+div.result:hover img {
+  transform: scale(1.08);
 }
 div.result div.title {
   padding: 8px 8px 0;
