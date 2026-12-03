@@ -45,15 +45,7 @@ const indexView = (movies) => {
 
     while (i < movies.length) {
         view += `
-            <div class="movie" data-my-id="${i}">
-               <!-- handle to drag the card (DragDrop.js); swiper-no-swiping: dragging it does not change the slide -->
-               <div class="drag-handle swiper-no-swiping" title="Drag to reorder">
-                    <svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true">
-                        <circle cx="2" cy="2" r="1.5"/>  <circle cx="8" cy="2" r="1.5"/>
-                        <circle cx="2" cy="8" r="1.5"/>  <circle cx="8" cy="8" r="1.5"/>
-                        <circle cx="2" cy="14" r="1.5"/> <circle cx="8" cy="14" r="1.5"/>
-                    </svg>
-               </div>
+            <div class="movie swiper-no-swiping" data-my-id="${i}">  <!-- swiper-no-swiping: dragging the card does not change the slide -->
                <div class="movie-img">
                     <img class="show" data-my-id="${i}" animation-type="zoom" src="${escapeHTML(movies[i].thumbnail)}" onerror="this.src='files/noimage.png'"/>
                </div>

@@ -14,53 +14,20 @@ div.movie-list {
 
 div.movie {
     @include card;
-    position: relative;                // the drag handle is positioned inside the card
     display: flex;
     flex-direction: column;
-    transition: box-shadow $transition, outline-color $transition;
-    outline: 2px solid transparent;
+    cursor: grab;
 
     // DRAG AND DROP (classes set by DragDrop.js)
     // card that is being dragged
     &.dragging {
-        opacity: 0.85;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
-        transition: none;              // the card follows the pointer without delay
+        opacity: 0.8;
+        cursor: grabbing;
     }
 
     // card under the dragged card: the movie will be moved here
     &.drop-target {
-        outline-color: $primary;
-    }
-
-    // handle (SVG with 6 dots) in the top left corner of the poster
-    div.drag-handle {
-        position: absolute;
-        top: $spacing * 0.5;
-        left: $spacing * 0.5;
-        z-index: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        background: rgba(0, 0, 0, 0.6);
-        cursor: grab;
-        touch-action: none;            // on touch screens the finger drags, it does not scroll
-
-        svg {
-            fill: $text;
-        }
-
-        &:hover {
-            background: $primary;
-        }
-    }
-
-    &.dragging div.drag-handle {
-        cursor: grabbing;
-        background: $primary;
+        outline: 2px solid $primary;
     }
 
     div.movie-img {

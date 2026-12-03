@@ -2,26 +2,22 @@
  * DragDrop.js
  * Netflix 4.0 - Drag and drop with InteractJS to reorder the movies of the Profile.
  *
- * - Every movie card has a handle (.drag-handle). The handle is the draggable
- *   element: only there the drag starts, so on mobile the rest of the card can
- *   still be used to scroll the list, and a click on the poster still opens "show".
+ * - Every movie card is draggable. Because there are several cards, a class is
+ *   used: every card has its own instance with its own position (dPos).
  * - Every movie card is also a dropzone: when a card is dropped on another card,
  *   the movie is moved to that position (moveMovieContr() in Movies.js).
- * - One instance of the class DraggableMovie per card stores its own position
- *   (dPos), so several cards can be dragged without mixing their positions.
  */
 
 
-// ---------- DRAGGABLE: one instance per movie card ----------
+// ---------- DRAGGABLE: one instance of the class per movie card ----------
 
 class DraggableMovie {
 
-    constructor(card) {
-        this.card   = card;                                   // element that moves
-        this.handle = card.querySelector('.drag-handle');     // element that starts the drag
-        this.dPos   = { x: 0, y: 0 };                         // accumulated deltas
+    constructor(element) {
+        this.element = element;
+        this.dPos = { x: 0, y: 0 };     // accumulated deltas of the drag
 
-        this.interactable = interact(this.handle).draggable({
+        interact(this.element).draggable({
             listeners: {
                 start: (ev) => this.start(ev),
                 move:  (ev) => this.move(ev),
@@ -30,79 +26,73 @@ class DraggableMovie {
         });
     }
 
-    // dragstart: the card is marked and put on top of the other cards
+    // dragstart: the dragged card is put on top of the other cards
     start(ev) {
-        this.card.classList.add('dragging');
-        this.card.style.zIndex = 10;
+        ev.target.classList.add('dragging');
+        ev.target.style.zIndex = 10;
     }
 
-    // dragmove: the deltas (ev.dx, ev.dy) are added to the stored position
-    // and the card is moved with a CSS transform
+    // dragmove: the deltas are added to the stored position and applied with transform
     move(ev) {
         this.dPos.x += ev.dx;
         this.dPos.y += ev.dy;
-        this.card.style.transform = `translate(${this.dPos.x}px, ${this.dPos.y}px)`;
+        ev.target.style.transform = `translate(${this.dPos.x}px, ${this.dPos.y}px)`;
     }
 
-    // dragend: the card goes back to its place (if it was dropped on another
-    // card, the list is rendered again in the new order by moveMovieContr())
+    // dragend: the card goes back to its place and its styles are reset
     end(ev) {
         this.dPos = { x: 0, y: 0 };
-        this.card.style.transform = '';
-        this.card.style.zIndex = '';
-        this.card.classList.remove('dragging');
-    }
-
-    // removes the InteractJS events (used before the list is rendered again)
-    destroy() {
-        this.interactable.unset();
+        ev.target.style.transform = '';
+        ev.target.style.zIndex = '';
+        ev.target.classList.remove('dragging');
     }
 }
 
 
 // ---------- DROPZONE: every movie card ----------
 
-// The selector is used, so the dropzone also works for the cards that are
-// created later (the list is rendered again after every change).
 interact('#my-movies .movie').dropzone({
-    accept: '.drag-handle',    // only the handles of the movie cards can be dropped
-    overlap: 'pointer',        // the card under the mouse / finger is the target
 
-    // checker: the dragged card is also a dropzone and is always under the pointer,
-    // so it is ignored -> only the other cards can be the target
-    checker: (dragEvent, event, dropped, dropzone, dropElement, draggable, draggableElement) => {
-        return dropped && dropElement !== draggableElement.closest('.movie');
-    },
-
-    // a card enters the dropzone: the target is marked
+    // enter: a card is dragged over this card -> it is marked
     ondragenter: (ev) => {
         ev.target.classList.add('drop-target');
     },
 
-    // the card leaves the dropzone: the mark is removed
+    // leave: the card leaves this card -> the mark is removed
     ondragleave: (ev) => {
         ev.target.classList.remove('drop-target');
     },
 
-    // the card is dropped: the movie is moved to the position of the target
+    // drop: the dragged movie (relatedTarget) is moved to the position of this movie (target)
     ondrop: (ev) => {
         ev.target.classList.remove('drop-target');
-        const from = Number(ev.relatedTarget.closest('.movie').dataset.myId);   // dragged movie
-        const to   = Number(ev.target.dataset.myId);                            // target movie
-        // setTimeout: the list is rendered again after InteractJS has finished the drag (dragend)
-        if (from !== to) setTimeout(() => moveMovieContr(from, to), 0);
+        const from = Number(ev.relatedTarget.dataset.myId);
+        const to   = Number(ev.target.dataset.myId);
+        moveMovieContr(from, to);
+        animateMovedCard(to);
     }
 });
 
 
+// ---------- EXTRA ANIMATION (phase 4): the moved card "pops" at its new place ----------
+
+// The list was rendered again, so the moved movie is now the card with data-my-id = to
+const animateMovedCard = (position) => {
+    const card = document.querySelector(`#my-movies .movie[data-my-id="${position}"]`);
+
+    anime({
+        targets: [card],          // which element: the moved movie card
+        scale: [1.1, 1],          // which property: from 110 % back to the normal size
+        duration: 400,            // how: 400 ms with a soft deceleration at the end
+        easing: 'easeOutQuad'
+    });
+};
+
+
 // ---------- INITIALIZATION ----------
 
-let draggableMovies = [];
-
-// Creates one DraggableMovie for each card of the Profile.
-// Called by indexContr() every time the list is rendered.
+// Creates one instance for every movie card that is found.
+// Called by indexContr() in Movies.js every time the list is rendered.
 const initDragDrop = () => {
-    draggableMovies.forEach(draggable => draggable.destroy());   // the old cards do not exist anymore
-    draggableMovies = [...document.querySelectorAll('#my-movies .movie')]
-        .map(card => new DraggableMovie(card));
+    document.querySelectorAll('#my-movies .movie').forEach(card => new DraggableMovie(card));
 };
