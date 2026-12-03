@@ -32,13 +32,20 @@ div.movie {
 
     div.movie-img {
         cursor: pointer;
+        overflow: hidden;              // the zoomed poster stays inside its frame
 
         img {
             display: block;
             width: 100%;
             aspect-ratio: $poster-ratio;
             object-fit: cover;
+            transition: transform $transition-hover;   // EXTRA ANIMATION (phase 4)
         }
+    }
+
+    // EXTRA ANIMATION (phase 4): the poster zooms in when the mouse is over the card
+    &:hover div.movie-img img {
+        transform: scale($hover-scale);
     }
 
     div.title {

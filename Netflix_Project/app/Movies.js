@@ -166,7 +166,9 @@ const resultsView = (results) => {
                 : "files/noimage.png";
             view += `
             <div class="result">
-                <img src="${poster}" onerror="this.src='files/noimage.png'"/>
+                <div class="result-img">
+                    <img src="${poster}" onerror="this.src='files/noimage.png'"/>
+                </div>
                 <div class="title">${escapeHTML(movie.title) || "<em>No title</em>"}</div>
                 <div class="date">Release date: ${escapeHTML(movie.release_date) || "unknown"}</div>
                 <p class="overview">${escapeHTML(movie.overview) || "<em>No synopsis available</em>"}</p>
@@ -318,9 +320,22 @@ const deleteContr = (i) => {
     // Generates confirmation dialog: Accept button returns true, Cancel false
     let my_movies = JSON.parse(localStorage.my_movies);
     if (confirm(`Do you really want to delete "${my_movies[i].title}"?`)) {
-        my_movies.splice(i, 1);
-        localStorage.my_movies = JSON.stringify(my_movies);
-        indexContr();
+        // NETFLIX 4.0 - extra animation: the card shrinks and fades out (AnimeJS).
+        // Only when the animation is complete, the movie is deleted and the list rendered again.
+        const card = document.querySelector(`#my-movies .movie[data-my-id="${i}"]`);
+
+        anime({
+            targets: [card],
+            scale: [1, 0],
+            opacity: [1, 0],
+            duration: 400,
+            easing: 'easeInQuad',
+            complete: () => {
+                my_movies.splice(i, 1);
+                localStorage.my_movies = JSON.stringify(my_movies);
+                indexContr();
+            }
+        });
     }
 };
 

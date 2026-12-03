@@ -30,6 +30,8 @@ $poster-ratio:   list.slash(2, 3);      // movie posters are 2:3 -> "2 / 3" in C
 
 // Animations
 $transition:     0.2s ease-in;
+$transition-hover: 0.4s ease-out;       // zoom of the posters (phase 4)
+$hover-scale:    1.08;                  // size of the posters on hover (108 %)
 
 // Breakpoints (mobile first: the base styles are for mobile)
 $breakpoints: (

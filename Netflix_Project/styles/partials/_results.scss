@@ -17,11 +17,22 @@ div.result {
     display: flex;
     flex-direction: column;
 
+    // the zoomed poster stays inside its frame
+    div.result-img {
+        overflow: hidden;
+    }
+
     img {
         display: block;
         width: 100%;
         aspect-ratio: $poster-ratio;
         object-fit: cover;
+        transition: transform $transition-hover;   // EXTRA ANIMATION (phase 4)
+    }
+
+    // EXTRA ANIMATION (phase 4): the poster zooms in when the mouse is over the card
+    &:hover img {
+        transform: scale($hover-scale);
     }
 
     div.title {
